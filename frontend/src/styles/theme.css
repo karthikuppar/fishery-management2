@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════
+   Global Design System — Marine Fishery AI-Tech Theme
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* ── Backgrounds ── */
+  --bg-dark: #0B1220;
+  /* Deep Navy      — page background */
+  --bg-medium: #111827;
+  /* Dark Slate      — cards/surface  */
+  --bg-light: #1a2235;
+  /* Elevated        — hover surface  */
+
+  /* ── Brand Accents ── */
+  --accent: #00E5FF;
+  /* Neon Cyan       — primary CTA   */
+  --accent-violet: #7C3AED;
+  /* Electric Violet — secondary CTA */
+  --muted: #9CA3AF;
+  /* Subdued Gray    — muted text    */
+
+  /* ── Text ── */
+  --text-on-dark: #F9FAFB;
+  --text-on-light: #F9FAFB;
+
+  /* ── Status ── */
+  --success: #10B981;
+  /* Emerald  */
+  --warning: #F59E0B;
+  /* Amber    */
+  --error: #EF4444;
+  /* Red      */
+
+  /* ── Typography ── */
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* ── Spacing & Layout ── */
+  --radius: 14px;
+  --header-height: 70px;
+  --content-max-width: 1200px;
+
+  /* ── Shadows (Cyan glow) ── */
+  --shadow-sm: 0 4px 12px rgba(0, 229, 255, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 229, 255, 0.14);
+  --shadow-glow: 0 0 28px rgba(0, 229, 255, 0.35);
+
+  /* ── Glassmorphism ── */
+  --glass-bg: rgba(11, 18, 32, 0.7);
+  --glass-border: rgba(0, 229, 255, 0.18);
+}
+
+/* ══ Glass Panel ══ */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  color: var(--text-on-dark);
+}
+
+/* ══ Glow Edge (gradient border) ══ */
+.glow-edge {
+  position: relative;
+}
+
+.glow-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-violet));
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.45;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+.glow-edge:hover::after {
+  opacity: 0.9;
+}
+
+/* ══ Reset & Base ══ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-on-dark);
+  background-color: var(--bg-dark);
+  line-height: 1.5;
+}
+
+/* ══ Typography ══ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-on-dark);
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ══ Buttons ══ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-violet));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 229, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+/* ══ Layout Utilities ══ */
+.container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+/* ══ Focus ══ */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ══ Animations ══ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.7);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ══ Scrollbar ══ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
